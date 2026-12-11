@@ -258,8 +258,8 @@
       <div class="card" style="padding:20px">
         <div class="k">XRP LIQUIDITY <i class="pip"></i></div>
         <p style="margin-top:10px">3,826 XRP paired with 82,792,786 BEL. This is the large pool.</p>
-        <svg class="glowchart" id="xrp-glow" viewBox="0 0 320 168" preserveAspectRatio="none" role="img" aria-label="XRP, last 7 days"></svg>
-        <p class="chart-note" id="xrp-catch">This week’s XRP move loads here.</p>
+        <svg class="glowchart" id="xrp-glow" viewBox="0 0 320 168" preserveAspectRatio="none" role="img" aria-label="XRP paired with BEL"></svg>
+        <p class="chart-note" id="xrp-catch">2,639 earlier · 3,000 on 16 Nov · 3,826 now.</p>
         <div class="news" id="xrp-news"><div class="k">THIS WEEK</div><p class="chart-note">XRP headlines load here.</p></div>
         <code>0xef50ba8e8e21681b3cd854a42f1a0fb866b367af</code>
         <div class="k" style="margin-top:16px">USDC POOL</div>
@@ -484,7 +484,7 @@
     svg.innerHTML = defs + '<path d="' + area + '" fill="' + fill + '"/>' + bits.join("") + dot + rider + rider2;
   }
   function paintCharts(bel) {
-    glowChart("xrp-glow", weekPts);
+    glowChart("xrp-glow", [2639, 3000, 3826]);
     if (!bel) {
       var shown = document.getElementById("bel-price");
       bel = shown ? Number(shown.textContent) : 0;
@@ -531,7 +531,7 @@
     var bit = '<span class="' + cls + '">' + (pct > 0 ? "+" : "") + pct.toFixed(1) + "%</span>";
     var x = document.getElementById("xrp-catch");
     var b = document.getElementById("bel-catch");
-    if (x) x.innerHTML = "This week XRP is " + bit + ".";
+    if (x) x.innerHTML = "2,639 earlier · 3,000 on 16 Nov · <b>3,826 XRP</b> now.";
     if (b) b.innerHTML = "This week the BEL / USDC line is " + bit + ". It follows the XRP pool.";
   }
   function headlines(items) {
