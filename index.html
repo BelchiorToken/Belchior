@@ -56,6 +56,8 @@
     .headline { display: block; text-decoration: none; color: #f4f1ea; padding: 11px 0; border-bottom: 1px solid #2a2a2a; line-height: 1.4; font-size: 14px; }
     .headline span { display: block; margin-top: 4px; color: #737373; font-size: 11px; letter-spacing: .08em; }
     .headline:hover { color: #7CFFB2; }
+    .headline .up { color: #3dd68c; }
+    .headline .down { color: #f07167; }
     .now { margin-top: 10px; color: #8a8a8a; font-size: 13px; }
     .now { margin-top: 4px; }
     .now b { font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 15px; }
@@ -256,7 +258,7 @@
         <svg class="glowchart" id="bel-glow" viewBox="0 0 320 168" preserveAspectRatio="none" role="img" aria-label="BEL / USDC, last 7 days"></svg>
         <div class="ticks"><span><i id="bel-d0">7 days ago</i><b id="bel-a0">USD</b></span><span><i>BEL / USDC</i><b>7 days</b></span><span><i id="bel-d1">Now</i><b id="bel-a1">USD</b></span></div>
         <p class="chart-note" id="bel-catch">This week’s BEL / USDC line loads here.</p>
-        <div class="news" id="bel-news"><div class="k">THIS WEEK</div><p class="chart-note">Dollar-side headlines load here.</p></div>
+        <div class="news" id="bel-news"><div class="k">BEL VOLATILITY</div><p class="chart-note">The BEL / USDC swings load here.</p></div>
       </div>
       <div class="card" style="padding:20px">
         <div class="k">XRP LIQUIDITY <i class="pip"></i></div>
@@ -569,6 +571,44 @@
     var x = document.getElementById("xrp-catch");
     var b = document.getElementById("bel-catch");
     if (b) b.innerHTML = "This week the BEL / USDC line is " + bit + ". It follows the XRP pool.";
+    paintBelNews();
+  }
+  var belPair = null;
+  function volBit(pct) {
+    if (pct == null || isNaN(pct)) return "no print";
+    var cls = pct > 0 ? "up" : pct < 0 ? "down" : "flat";
+    return '<span class="' + cls + '">' + (pct > 0 ? "+" : "") + Number(pct).toFixed(2) + "%</span>";
+  }
+  function swingWord(n) {
+    var a = Math.abs(n);
+    if (a < 1) return "quiet";
+    if (a < 5) return "a small swing";
+    if (a < 15) return "a real swing";
+    return "a sharp move";
+  }
+  function paintBelNews(pair) {
+    var box = document.getElementById("bel-news");
+    if (!box) return;
+    if (pair) belPair = pair;
+    var ch = (belPair && belPair.priceChange) || {};
+    var h1 = ch.h1 == null ? null : Number(ch.h1);
+    var h6 = ch.h6 == null ? null : Number(ch.h6);
+    var h24 = ch.h24 == null ? null : Number(ch.h24);
+    var week = null, range = null;
+    if (weekPts && weekPts.length > 1) {
+      var lo = Math.min.apply(null, weekPts), hi = Math.max.apply(null, weekPts);
+      week = (weekPts[weekPts.length - 1] / weekPts[0] - 1) * 100;
+      range = lo ? (hi / lo - 1) * 100 : null;
+    }
+    function row(title, sub) {
+      return '<div class="headline">' + title + '<span>' + sub + '</span></div>';
+    }
+    var html = '<div class="k">BEL VOLATILITY</div>';
+    html += row("Last hour " + volBit(h1), "BEL / USDC · " + (h1 == null ? "waiting on the pool" : swingWord(h1)));
+    html += row("Last 6 hours " + volBit(h6), "BEL / USDC · " + (h6 == null ? "waiting on the pool" : swingWord(h6)));
+    html += row("Last 24 hours " + volBit(h24), "BEL / USDC · " + (h24 == null ? "waiting on the pool" : swingWord(h24)));
+    if (week != null) html += row("This week " + volBit(week) + (range == null ? "" : " · range " + range.toFixed(1) + "%"), "BEL / USDC · high against low, following the XRP pool");
+    box.innerHTML = html;
   }
   function headlines(items) {
     return items.slice(0, 3).map(function (it) {
@@ -608,11 +648,8 @@
         }).sort(function (a, b) { return b._t - a._t; });
       }
       var xrp = pick(/xrp|ripple|rlusd/i);
-      var usd = pick(/usdc|stablecoin/i);
       var xb = document.getElementById("xrp-news");
-      var bb = document.getElementById("bel-news");
       if (xb && xrp.length) xb.innerHTML = '<div class="k">THIS WEEK</div>' + headlines(xrp);
-      if (bb && usd.length) bb.innerHTML = '<div class="k">THIS WEEK</div>' + headlines(usd);
     }).catch(function () {});
   }
   function loadWeek() {
@@ -659,6 +696,7 @@
         (d.pairs || []).forEach(function (pair) {
           if ((pair.pairAddress || "").toLowerCase() === "0x39dd455d59d29e2f1e8d727c94315d08e6c2fac1") hit = pair;
         });
+        if (hit) paintBelNews(hit);
         var el = document.getElementById("day-pct");
         if (!el || !hit || !hit.priceChange || hit.priceChange.h24 == null) return;
         var pct = Number(hit.priceChange.h24);
