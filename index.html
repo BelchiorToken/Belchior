@@ -231,7 +231,7 @@
           <h2>Save it.</h2>
           <p>BEL is the part you keep. The XRP paired with it is the liquidity, and that line has only risen.</p>
           <svg class="glowchart" id="hold-glow" viewBox="0 0 320 168" preserveAspectRatio="none" role="img" aria-label="XRP paired with BEL"></svg>
-          <div class="ticks"><span><i>Earlier</i><b>2,639 XRP</b></span><span><i>16 Nov</i><b>3,000 XRP</b></span><span><i>11 Dec</i><b>3,826 XRP</b></span></div>
+          <div class="ticks"><span><i>Earlier</i><b>2,639 XRP</b></span><span><i>16 Nov 2026</i><b>3,000 XRP</b></span><span><i>11 Dec 2026</i><b>3,826 XRP</b></span></div>
           <p class="coins">The printed price is BEL / USDC. The deep pool is XRP. The mine pays a score on the phone. The pool is what sits behind the coin.</p>
         </article>
       </div>
@@ -266,7 +266,7 @@
         <div class="k">XRP LIQUIDITY <i class="pip"></i></div>
         <p style="margin-top:10px">3,826 XRP paired with 82,792,786 BEL. This is the large pool.</p>
         <svg class="glowchart" id="xrp-glow" viewBox="0 0 320 168" preserveAspectRatio="none" role="img" aria-label="XRP paired with BEL"></svg>
-        <div class="ticks"><span><i>Earlier</i><b>2,639 XRP</b></span><span><i>16 Nov</i><b>3,000 XRP</b></span><span><i>11 Dec</i><b>3,826 XRP</b></span></div>
+        <div class="ticks"><span><i>Earlier</i><b>2,639 XRP</b></span><span><i>16 Nov 2026</i><b>3,000 XRP</b></span><span><i>11 Dec 2026</i><b>3,826 XRP</b></span></div>
         <div class="news" id="xrp-news"><div class="k">THIS WEEK</div><p class="chart-note">XRP headlines load here.</p></div>
         <code>0xef50ba8e8e21681b3cd854a42f1a0fb866b367af</code>
         <div class="k" style="margin-top:16px">USDC POOL</div>
@@ -451,7 +451,7 @@
     if (!ms) return "";
     var dt = new Date(ms);
     var m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    return dt.getUTCDate() + " " + m[dt.getUTCMonth()];
+    return dt.getUTCDate() + " " + m[dt.getUTCMonth()] + " " + dt.getUTCFullYear();
   }
   function usd(n) {
     if (!n || isNaN(n)) return "…";
