@@ -45,6 +45,13 @@
     .chart-note { margin-top: 12px; color: #c8c4bb; font-size: 14px; line-height: 1.55; }
     .chart-note .up { color: #3dd68c; }
     .chart-note .down { color: #f07167; }
+    .ticks { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; }
+    .ticks span { display: flex; flex-direction: column; gap: 2px; min-width: 0; color: #737373; font-size: 10px; letter-spacing: .12em; }
+    .ticks span:nth-child(2) { text-align: center; align-items: center; }
+    .ticks span:last-child { text-align: right; align-items: flex-end; }
+    .ticks i { font-style: normal; }
+    .ticks b { color: #f3ead7; font-weight: 500; letter-spacing: 0; font-size: 12px; font-family: Inter, system-ui, sans-serif; }
+    .tickline { margin-top: 6px; color: #737373; font-size: 10px; letter-spacing: .08em; }
     .news { margin-top: 16px; }
     .headline { display: block; text-decoration: none; color: #f4f1ea; padding: 11px 0; border-bottom: 1px solid #2a2a2a; line-height: 1.4; font-size: 14px; }
     .headline span { display: block; margin-top: 4px; color: #737373; font-size: 11px; letter-spacing: .08em; }
@@ -220,12 +227,12 @@
           <h2>Save it.</h2>
           <p>BEL is the part you keep. The XRP paired with it is the liquidity, and that line has only risen.</p>
           <svg class="glowchart" id="hold-glow" viewBox="0 0 320 168" preserveAspectRatio="none" role="img" aria-label="XRP paired with BEL"></svg>
-          <p class="chart-note">2,639 earlier · 3,000 on 16 Nov · 3,826 XRP now.</p>
+          <div class="ticks"><span><i>Earlier</i><b>2,639 XRP</b></span><span><i>16 Nov</i><b>3,000 XRP</b></span><span><i>11 Dec</i><b>3,826 XRP</b></span></div>
           <p class="coins">The printed price is BEL / USDC. The deep pool is XRP. The mine pays a score on the phone. The pool is what sits behind the coin.</p>
         </article>
       </div>
       <div class="stats">
-        <div class="pxbox"><span>BEL / USDC</span><strong id="bel-price">0.0000622</strong><svg id="spark" viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label="BEL / USDC, last 24 hours"><path d="M0.0 12.5 L3.1 12.5 L6.2 15.3 L9.4 15.2 L12.5 16.4 L15.6 18.4 L18.8 18.5 L21.9 18.2 L25.0 18.0 L28.1 23.1 L31.2 24.2 L34.4 22.0 L37.5 23.2 L40.6 21.7 L43.8 23.6 L46.9 23.9 L50.0 22.3 L53.1 23.2 L56.2 24.3 L59.4 26.0 L62.5 22.0 L65.6 22.9 L68.8 22.2 L71.9 22.8 L75.0 18.2 L78.1 14.9 L81.2 5.1 L84.4 4.6 L87.5 4.0 L90.6 9.1 L93.8 10.9 L96.9 14.6 L100.0 11.5" fill="none" stroke="#f3ead7" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <div class="pxbox"><span>BEL / USDC</span><strong id="bel-price">0.0000622</strong><svg id="spark" viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label="BEL / USDC, last 24 hours"><path d="M0.0 12.5 L3.1 12.5 L6.2 15.3 L9.4 15.2 L12.5 16.4 L15.6 18.4 L18.8 18.5 L21.9 18.2 L25.0 18.0 L28.1 23.1 L31.2 24.2 L34.4 22.0 L37.5 23.2 L40.6 21.7 L43.8 23.6 L46.9 23.9 L50.0 22.3 L53.1 23.2 L56.2 24.3 L59.4 26.0 L62.5 22.0 L65.6 22.9 L68.8 22.2 L71.9 22.8 L75.0 18.2 L78.1 14.9 L81.2 5.1 L84.4 4.6 L87.5 4.0 L90.6 9.1 L93.8 10.9 L96.9 14.6 L100.0 11.5" fill="none" stroke="#f3ead7" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="tickline" id="spark-id">24h · USD</p></div>
         <div class="ratebox"><span>MINING BASE RATE</span><strong>1 BEL / hour + <b id="day-pct">…</b></strong><p class="now">= <b id="now-rate">…</b></p><p class="hourline"><span>LAST HOUR</span> <b id="minute-rate">…</b></p></div>
         <div><span>XRP POOL</span><strong>3,826 XRP</strong></div>
       </div>
@@ -247,6 +254,7 @@
         <div class="px" id="bel-price-lg">0.0000622</div>
         <p id="bel-pool">Live BEL / USDC price.</p>
         <svg class="glowchart" id="bel-glow" viewBox="0 0 320 168" preserveAspectRatio="none" role="img" aria-label="BEL / USDC, last 7 days"></svg>
+        <div class="ticks"><span><i id="bel-d0">7 days ago</i><b id="bel-a0">USD</b></span><span><i>BEL / USDC</i><b>7 days</b></span><span><i id="bel-d1">Now</i><b id="bel-a1">USD</b></span></div>
         <p class="chart-note" id="bel-catch">This week’s BEL / USDC line loads here.</p>
         <div class="news" id="bel-news"><div class="k">THIS WEEK</div><p class="chart-note">Dollar-side headlines load here.</p></div>
       </div>
@@ -254,7 +262,7 @@
         <div class="k">XRP LIQUIDITY <i class="pip"></i></div>
         <p style="margin-top:10px">3,826 XRP paired with 82,792,786 BEL. This is the large pool.</p>
         <svg class="glowchart" id="xrp-glow" viewBox="0 0 320 168" preserveAspectRatio="none" role="img" aria-label="XRP paired with BEL"></svg>
-        <p class="chart-note" id="xrp-catch">2,639 earlier · 3,000 on 16 Nov · 3,826 now.</p>
+        <div class="ticks"><span><i>Earlier</i><b>2,639 XRP</b></span><span><i>16 Nov</i><b>3,000 XRP</b></span><span><i>11 Dec</i><b>3,826 XRP</b></span></div>
         <div class="news" id="xrp-news"><div class="k">THIS WEEK</div><p class="chart-note">XRP headlines load here.</p></div>
         <code>0xef50ba8e8e21681b3cd854a42f1a0fb866b367af</code>
         <div class="k" style="margin-top:16px">USDC POOL</div>
@@ -433,6 +441,37 @@
 
 
   var weekPts = [1.2725,1.2735,1.2742,1.3053,1.3091,1.3139,1.3125,1.3095,1.2974,1.3020,1.3023,1.2969,1.3055,1.3003,1.2924,1.2989,1.3221,1.3233,1.3328,1.3365,1.3315,1.3325,1.3554,1.3570,1.3799,1.3865,1.3822,1.3629,1.3442,1.3407,1.3281,1.3238,1.3208,1.3065,1.3070,1.3114,1.3204,1.3283,1.3178,1.3165,1.3116,1.3081,1.3048,1.2861,1.2900,1.2884,1.2760,1.2840,1.2673,1.2856,1.2916,1.3042,1.3100,1.2941,1.2934,1.2956,1.2981];
+  var weekEnds = [0, 0];
+  var sparkEnds = [0, 0];
+  function stamp(ms) {
+    if (!ms) return "";
+    var dt = new Date(ms);
+    var m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return dt.getUTCDate() + " " + m[dt.getUTCMonth()];
+  }
+  function usd(n) {
+    if (!n || isNaN(n)) return "…";
+    return "$" + Number(n).toFixed(7).replace(/0$/, "");
+  }
+  function paintIds(bel) {
+    var d0 = document.getElementById("bel-d0");
+    var d1 = document.getElementById("bel-d1");
+    var a0 = document.getElementById("bel-a0");
+    var a1 = document.getElementById("bel-a1");
+    if (d0 && weekEnds[0]) d0.textContent = stamp(weekEnds[0]);
+    if (d1 && weekEnds[1]) d1.textContent = stamp(weekEnds[1]);
+    if (bel && weekPts.length > 1 && a0 && a1) {
+      var last = weekPts[weekPts.length - 1];
+      a0.textContent = usd(bel * weekPts[0] / last);
+      a1.textContent = usd(bel);
+    }
+    var sp = document.getElementById("spark-id");
+    if (sp && bel && sparkPts && sparkPts.length > 1) {
+      var lastS = sparkPts[sparkPts.length - 1];
+      var t0 = sparkEnds[0] ? stamp(sparkEnds[0]) + " " : "";
+      sp.textContent = "24h · " + t0 + usd(bel * sparkPts[0] / lastS) + " → " + usd(bel);
+    }
+  }
   function glowChart(id, values) {
     var svg = document.getElementById(id);
     if (!svg || !values || values.length < 2) return;
@@ -488,6 +527,7 @@
     if (!bel || !weekPts.length) return;
     var last = weekPts[weekPts.length - 1];
     glowChart("bel-glow", weekPts.map(function (v) { return bel * v / last; }));
+    paintIds(bel);
   }
   var sparkPts = null;
   function spark(bel) {
@@ -504,6 +544,7 @@
     }).join(" ");
     var path = svg.querySelector("path");
     if (path) path.setAttribute("d", d);
+    paintIds(bel);
   }
 
   function esc(s) {
@@ -527,7 +568,6 @@
     var bit = '<span class="' + cls + '">' + (pct > 0 ? "+" : "") + pct.toFixed(1) + "%</span>";
     var x = document.getElementById("xrp-catch");
     var b = document.getElementById("bel-catch");
-    if (x) x.innerHTML = "2,639 earlier · 3,000 on 16 Nov · <b>3,826 XRP</b> now.";
     if (b) b.innerHTML = "This week the BEL / USDC line is " + bit + ". It follows the XRP pool.";
   }
   function headlines(items) {
@@ -579,8 +619,10 @@
     fetch("https://api.coingecko.com/api/v3/coins/ripple/market_chart?vs_currency=usd&days=7")
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        var raw = (d.prices || []).map(function (row) { return row[1]; });
+        var rows = d.prices || [];
+        var raw = rows.map(function (row) { return row[1]; });
         if (raw.length < 2) return;
+        weekEnds = [rows[0][0], rows[rows.length - 1][0]];
         var step = Math.max(1, Math.floor(raw.length / 56));
         var pts = [];
         for (var i = 0; i < raw.length; i += step) pts.push(raw[i]);
@@ -594,8 +636,10 @@
     fetch("https://api.coingecko.com/api/v3/coins/ripple/market_chart?vs_currency=usd&days=1")
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        var raw = (d.prices || []).map(function (row) { return row[1]; });
+        var rows = d.prices || [];
+        var raw = rows.map(function (row) { return row[1]; });
         if (raw.length < 2) return;
+        sparkEnds = [rows[0][0], rows[rows.length - 1][0]];
         var step = Math.max(1, Math.floor(raw.length / 32));
         var pts = [];
         for (var i = 0; i < raw.length; i += step) pts.push(raw[i]);
